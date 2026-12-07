@@ -9,7 +9,7 @@ description = "Find secrets, Japanese personal information and hidden file metad
 readme = "README.md"
 license = { text = "MIT" }
 authors = [{ name = "Dempsey358" }]
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 dependencies = []
 keywords = ["secrets", "privacy", "pii", "metadata", "exif", "security", "japanese"]
 classifiers = [

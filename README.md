@@ -10,7 +10,7 @@
 
 Secret scanners such as [gitleaks](https://github.com/gitleaks/gitleaks) look at source code and git history. pubcheck covers the other half of "is this safe to post?": **the files themselves**, including what is buried inside a `.docx`, a `.zip` or a photo's EXIF data, with first-class support for Japanese text.
 
-- Zero required dependencies (Python 3.9+)
+- Zero required dependencies (Python 3.10+)
 - Matched values are **masked by default** so the report itself is safe to share
 - Text, JSON and SARIF output (works with GitHub code scanning)
 - Usable as a CLI, in CI, or as a pre-commit hook
