@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pubcheck"
+version = "0.1.0"
+description = "Find secrets, Japanese personal information and hidden file metadata before you publish."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Dempsey358" }]
+requires-python = ">=3.9"
+dependencies = []
+keywords = ["secrets", "privacy", "pii", "metadata", "exif", "security", "japanese"]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Environment :: Console",
+  "Topic :: Security",
+  "Natural Language :: Japanese",
+  "Natural Language :: English",
+]
+
+[project.optional-dependencies]
+pdf = ["pypdf>=3"]
+heic = ["Pillow>=9", "pillow-heif>=0.10"]
+office = ["olefile>=0.46"]
+all = ["pypdf>=3", "Pillow>=9", "pillow-heif>=0.10", "olefile>=0.46"]
+
+[project.scripts]
+pubcheck = "pubcheck.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Dempsey358/pubcheck"
+Issues = "https://github.com/Dempsey358/pubcheck/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]

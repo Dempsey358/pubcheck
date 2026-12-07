@@ -1,0 +1,7 @@
+- id: pubcheck
+  name: pubcheck
+  description: Find secrets, personal information and hidden metadata before publishing
+  entry: pubcheck
+  language: python
+  pass_filenames: true
+  require_serial: true
