@@ -5,7 +5,7 @@
 **Check files before you publish them.** pubcheck scans folders, archives, Office documents, PDFs and images for things you probably did not mean to share:
 
 - **Secrets** — passwords, API keys, tokens, private keys (AWS, GitHub, Slack, Stripe, OpenAI, Anthropic, Google, and more)
-- **Personal information** — email addresses, plus Japanese phone numbers, postal codes, street addresses, names and My Number
+- **Personal information** — email addresses, user names in home folder paths (`C:\Users\<name>`, `/home/<name>`), plus Japanese phone numbers, postal codes, street addresses, names and My Number
 - **Hidden metadata** — author / "last modified by" names, company names, comment authors, GPS location in photos, device serial numbers
 
 Secret scanners such as [gitleaks](https://github.com/gitleaks/gitleaks) look at source code and git history. pubcheck covers the other half of "is this safe to post?": **the files themselves**, including what is buried inside a `.docx`, a `.zip` or a photo's EXIF data, with first-class support for Japanese text.
@@ -75,7 +75,7 @@ Run `pubcheck --list-rules` for the full list. Summary:
 | Category | Rule ids |
 |---|---|
 | secret | `private-key`, `aws-access-key-id`, `aws-secret-access-key`, `github-token`, `gitlab-token`, `slack-token`, `slack-webhook`, `discord-webhook`, `stripe-key`, `google-api-key`, `google-oauth-secret`, `openai-key`, `anthropic-key`, `huggingface-token`, `telegram-bot-token`, `line-channel-token`, `sendgrid-key`, `npm-token`, `pypi-token`, `jwt`, `url-credentials`, `password-assignment`, `password-jp` |
-| pii | `email-address`, `jp-phone`, `jp-postal-code`, `jp-address`, `jp-address-city`, `jp-my-number`, `credit-card`, `jp-name-labeled`, `jp-name-honorific`, `custom-deny` |
+| pii | `email-address`, `jp-phone`, `jp-postal-code`, `jp-address`, `jp-address-city`, `jp-my-number`, `credit-card`, `jp-name-labeled`, `jp-name-honorific`, `user-home-path`, `custom-deny` |
 | metadata | `meta-gps`, `meta-author`, `meta-last-modified-by`, `meta-company`, `meta-comment-author`, `meta-comment`, `meta-software`, `meta-serial`, `encrypted` |
 
 Common placeholders such as `example.com` addresses, `xxxx`, `your-api-key` or `dummy` values are skipped automatically.

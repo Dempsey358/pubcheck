@@ -42,6 +42,18 @@ class TextDetection(unittest.TestCase):
         self.assertNotIn("password-assignment", rules_in_text('password = "<your-password>"'))
         self.assertNotIn("email-address", rules_in_text("user@example.com"))
 
+    def test_user_home_path(self):
+        sep = "\\"
+        win = "C:" + sep + "Users" + sep + "zorblax" + sep + "Documents" + sep + "a.txt"
+        self.assertIn("user-home-path", rules_in_text("log: " + win))
+        self.assertIn("user-home-path", rules_in_text('"path": "' + win.replace(sep, sep * 2) + '"'))
+        self.assertIn("user-home-path", rules_in_text("open /home/" + "zorblax/.bashrc"))
+        self.assertIn("user-home-path", rules_in_text("/Users/" + "zorblax/Desktop"))
+        for generic in ("C:" + sep + "Users" + sep + "Public", "/home/runner/work", "/Users/<name>/x",
+                        "C:" + sep + "Users" + sep + "%USERNAME%", "/home/$USER/bin",
+                        "https://example.org/users/zorblax", "GET /api/Users/42"):
+            self.assertNotIn("user-home-path", rules_in_text(generic), generic)
+
     def test_inline_ignore(self):
         self.assertEqual(set(), rules_in_text(H.AWS_KEY + "  # pubcheck:ignore"))
 

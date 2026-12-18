@@ -121,6 +121,24 @@ def _phone_ok(value: str, line: str) -> bool:
     return len(digits) in (10, 11)
 
 
+# Account names that say nothing about a real person.
+_GENERIC_HOME_NAMES = {
+    "public", "default", "defaultuser0", "default user", "all users", "user", "users", "username",
+    "user_name", "yourname", "your_name", "your-name", "name", "me", "you", "admin", "administrator",
+    "guest", "runner", "runneradmin", "ubuntu", "root", "vagrant", "ec2-user", "node", "app", "docker",
+    "travis", "circleci", "jenkins", "builder", "build", "ci", "shared", "home", "someone", "foo", "bar",
+}
+
+
+def _home_name_ok(value: str, line: str) -> bool:
+    v = value.strip().rstrip(".,;)]}")
+    if not v or v.lower() in _GENERIC_HOME_NAMES or v.isdigit():
+        return False
+    if v[0] in "$%<{[~*." or v.startswith("..."):
+        return False
+    return not _PLACEHOLDER_RE.match(v)
+
+
 # ------------------------------------------------------------------ rules
 
 _PREF = "|".join(PREFECTURES)
@@ -218,6 +236,10 @@ RULES: list[Rule] = [
                     r"|[\u30A1-\u30F6ー]{2,8}[\s　][\u30A1-\u30F6ー]{2,8})")),
     Rule("jp-name-honorific", "pii", "medium", "Personal name with honorific (〜さん/様)", "敬称付きの氏名（〜さん・様）",
          re.compile(r"((?:" + _SURNAME + r")[\s　]?(?:" + _KANJI + r"{1,3}|[\u3041-\u3096]{2,4}|[\u30A1-\u30F6]{2,5})?)(?:" + _HONOR + r")")),
+    Rule("user-home-path", "pii", "low", r"User name in a home folder path (C:\Users\..., /home/...)",
+         r"ホームフォルダのパスに含まれるユーザー名（C:\Users\…、/home/…）",
+         re.compile(r"(?:(?<![A-Za-z])[A-Za-z]:[\\/]+(?i:Users|Documents and Settings)[\\/]+"
+                    r"|(?<![\w.\-])/(?:home|Users)/)([^\\/\s\"'`<>:|*?]{1,64})"), 1, _home_name_ok),
 ]
 
 RULES_BY_ID = {r.id: r for r in RULES}

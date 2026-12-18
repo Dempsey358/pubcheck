@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- New `user-home-path` rule (pii, low): reports user names leaked through home folder paths such as `C:\Users\<name>\...`, `/home/<name>/...` and `/Users/<name>/...` in logs, configs and documents. Generic accounts (`Public`, `runner`, `ubuntu`, ...) and placeholders (`%USERNAME%`, `$USER`, `<name>`) are skipped.
+
 ## 0.1.0 — 2026-12-07
 
 First release.

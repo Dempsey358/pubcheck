@@ -55,7 +55,7 @@ pubcheck . --lang ja              # 日本語で表示
 
 ## ルール
 
-一覧は `pubcheck --list-rules --lang ja`。カテゴリは `secret`（秘密情報）・`pii`（個人情報）・`metadata`（メタデータ）。`example.com` のアドレス、`xxxx`、`your-api-key`、`dummy` などのよくあるダミー値は自動で除外します。
+一覧は `pubcheck --list-rules --lang ja`。カテゴリは `secret`（秘密情報）・`pii`（個人情報）・`metadata`（メタデータ）。ログや設定に残った `C:\Users\<ユーザー名>` や `/home/<ユーザー名>` も `user-home-path`（重要度 low）として報告します。`example.com` のアドレス、`xxxx`、`your-api-key`、`dummy` などのよくあるダミー値は自動で除外します。
 
 ## 自分の実名を必ず見つける: `--deny-list`
 
