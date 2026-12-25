@@ -4,7 +4,7 @@
 
 **公開する前に、ファイルを確認。** pubcheck はフォルダ・アーカイブ・Office 文書・PDF・画像を調べ、うっかり公開しがちな情報を見つけます。
 
-- **秘密情報** — パスワード、API キー、トークン、秘密鍵（AWS・GitHub・Slack・Stripe・OpenAI・Anthropic・Google など）
+- **秘密情報** — パスワード、API キー、トークン、秘密鍵（AWS・Azure・GitHub・Slack・Stripe・OpenAI・Anthropic・Google など）
 - **個人情報** — メールアドレス、日本の電話番号・郵便番号・住所・氏名・マイナンバー
 - **隠れたメタデータ** — 作成者・最終更新者名、会社名、コメントの作成者、写真の GPS 位置情報、機器のシリアル番号
 

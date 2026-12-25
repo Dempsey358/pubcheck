@@ -42,6 +42,15 @@ class TextDetection(unittest.TestCase):
         self.assertNotIn("password-assignment", rules_in_text('password = "<your-password>"'))
         self.assertNotIn("email-address", rules_in_text("user@example.com"))
 
+    def test_azure_storage_key(self):
+        key = ("Qw3rT9zXc8Vb7Nm6" * 6)[:86] + "=="
+        conn = "DefaultEndpointsProtocol=https;AccountName=acct;AccountKey=" + key + ";EndpointSuffix=core.windows.net"
+        self.assertIn("azure-storage-key", rules_in_text(conn))
+        sb = "Endpoint=sb://ns.servicebus.windows.net/;SharedAccessKeyName=Root;SharedAccessKey=" + key[:43] + "="
+        self.assertIn("azure-storage-key", rules_in_text(sb))
+        for dummy in ("AccountKey=<your-account-key>", "AccountKey=" + "x" * 86 + "==", "AccountKey=${AZURE_KEY}"):
+            self.assertNotIn("azure-storage-key", rules_in_text(dummy), dummy)
+
     def test_user_home_path(self):
         sep = "\\"
         win = "C:" + sep + "Users" + sep + "zorblax" + sep + "Documents" + sep + "a.txt"
