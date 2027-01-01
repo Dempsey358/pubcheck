@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- New `http-auth-header` rule (secret, high): reports Bearer, Basic and Token credentials in HTTP `Authorization` headers, as left behind in curl examples, logs, JSON and HAR exports. Basic credentials are decoded to skip placeholders; `YOUR_ACCESS_TOKEN`, `<token>` and `$TOKEN` are skipped too.
 - New `azure-storage-key` rule (secret, high): reports the `AccountKey=` / `SharedAccessKey=` value in Azure Storage and Service Bus connection strings, which the generic password rule did not catch. Placeholders such as `<your-account-key>` and `${AZURE_KEY}` are skipped.
 - New `user-home-path` rule (pii, low): reports user names leaked through home folder paths such as `C:\Users\<name>\...`, `/home/<name>/...` and `/Users/<name>/...` in logs, configs and documents. Generic accounts (`Public`, `runner`, `ubuntu`, ...) and placeholders (`%USERNAME%`, `$USER`, `<name>`) are skipped.
 

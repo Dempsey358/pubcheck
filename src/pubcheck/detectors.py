@@ -1,6 +1,7 @@
 """Content detectors: secrets and personal information found in text."""
 from __future__ import annotations
 
+import base64
 import re
 import unicodedata
 from dataclasses import dataclass
@@ -58,6 +59,19 @@ def _not_placeholder(value: str, line: str) -> bool:
 
 def _url_cred_ok(value: str, line: str) -> bool:
     return _not_placeholder(value, line) or (len(value) >= 4 and not _PLACEHOLDER_RE.match(value))
+
+
+def _auth_header_ok(value: str, line: str) -> bool:
+    if re.search(r"(?i)\bbasic\s+" + re.escape(value), line):
+        try:
+            decoded = base64.b64decode(value + "=" * (-len(value) % 4), validate=True).decode("utf-8")
+        except ValueError:  # not base64, or not text
+            return False
+        user, sep, password = decoded.partition(":")
+        secret = password or user  # some APIs send the key as the user name with an empty password
+        return bool(sep) and len(secret) >= 4 and secret.lower() != "pass" and not _PLACEHOLDER_RE.match(secret)
+    # Real tokens are long and contain digits; YOUR_ACCESS_TOKEN and the like do not.
+    return len(value) >= 16 and any(c.isdigit() for c in value) and _not_placeholder(value, line)
 
 
 _EMAIL_IGNORE_DOMAINS = re.compile(
@@ -201,6 +215,10 @@ RULES: list[Rule] = [
          _not_placeholder),
     Rule("jwt", "secret", "medium", "JSON Web Token", "JWT（認証トークン）",
          re.compile(r"(?<![A-Za-z0-9_\-])(eyJ[A-Za-z0-9_\-]{10,}\.eyJ[A-Za-z0-9_\-]{10,}\.[A-Za-z0-9_\-]{10,})")),
+    Rule("http-auth-header", "secret", "high", "Credentials in an HTTP Authorization header",
+         "HTTP の Authorization ヘッダーに含まれる認証情報",
+         re.compile(r"(?i)\bAuthorization[\"']?\s*[:=,]\s*(?:[\"']value[\"']\s*:\s*)?[\"']?"
+                    r"(?:Bearer|Basic|Token)\s+([A-Za-z0-9._~+/\-]{8,2000}={0,2})"), 1, _auth_header_ok),
     Rule("url-credentials", "secret", "high", "Password embedded in URL", "URL に埋め込まれたパスワード",
          re.compile(r"(?i)\b[a-z][a-z0-9+.\-]{1,20}://[^\s:/@'\"<>]{1,64}:([^\s@/'\"<>]{3,128})@[\w.\-]+"), 1,
          _url_cred_ok),

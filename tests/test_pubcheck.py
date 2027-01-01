@@ -1,3 +1,4 @@
+import base64
 import contextlib
 import io
 import json
@@ -50,6 +51,25 @@ class TextDetection(unittest.TestCase):
         self.assertIn("azure-storage-key", rules_in_text(sb))
         for dummy in ("AccountKey=<your-account-key>", "AccountKey=" + "x" * 86 + "==", "AccountKey=${AZURE_KEY}"):
             self.assertNotIn("azure-storage-key", rules_in_text(dummy), dummy)
+
+    def test_http_auth_header(self):
+        def basic(text):
+            return "Authorization: Basic " + base64.b64encode(text.encode()).decode()
+
+        fake = "Zk3vQ9mT7xLp" + "2Rw8Ns5bYc4d"
+        for line in ("Authorization: Bearer " + fake,
+                     "curl -H 'authorization: token " + fake + "' https://api.example.com",
+                     '{"Authorization": "Bearer ' + fake + '"}',
+                     '{"name": "Authorization", "value": "Bearer ' + fake + '"}',  # HAR export
+                     basic("svc:" + "Hq7vPz2m"), basic(fake + ":")):
+            self.assertIn("http-auth-header", rules_in_text(line), line)
+        for dummy in ("Authorization: Bearer YOUR_ACCESS_TOKEN", "Authorization: Bearer <token>",
+                      "Authorization: Bearer $TOKEN", 'f"Authorization: Bearer {token}"',
+                      "Authorization: Bearer " + "x" * 24, basic("user:password"),
+                      "Authorization: Basic authentication is required"):
+            self.assertNotIn("http-auth-header", rules_in_text(dummy), dummy)
+        # a token that has its own rule is reported once, under that rule
+        self.assertEqual({"github-token"}, rules_in_text("Authorization: Bearer " + H.GH_TOKEN))
 
     def test_user_home_path(self):
         sep = "\\"

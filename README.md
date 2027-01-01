@@ -74,7 +74,7 @@ Run `pubcheck --list-rules` for the full list. Summary:
 
 | Category | Rule ids |
 |---|---|
-| secret | `private-key`, `aws-access-key-id`, `aws-secret-access-key`, `github-token`, `gitlab-token`, `slack-token`, `slack-webhook`, `discord-webhook`, `stripe-key`, `google-api-key`, `google-oauth-secret`, `openai-key`, `anthropic-key`, `huggingface-token`, `telegram-bot-token`, `line-channel-token`, `sendgrid-key`, `azure-storage-key`, `npm-token`, `pypi-token`, `jwt`, `url-credentials`, `password-assignment`, `password-jp` |
+| secret | `private-key`, `aws-access-key-id`, `aws-secret-access-key`, `github-token`, `gitlab-token`, `slack-token`, `slack-webhook`, `discord-webhook`, `stripe-key`, `google-api-key`, `google-oauth-secret`, `openai-key`, `anthropic-key`, `huggingface-token`, `telegram-bot-token`, `line-channel-token`, `sendgrid-key`, `azure-storage-key`, `npm-token`, `pypi-token`, `jwt`, `http-auth-header`, `url-credentials`, `password-assignment`, `password-jp` |
 | pii | `email-address`, `jp-phone`, `jp-postal-code`, `jp-address`, `jp-address-city`, `jp-my-number`, `credit-card`, `jp-name-labeled`, `jp-name-honorific`, `user-home-path`, `custom-deny` |
 | metadata | `meta-gps`, `meta-author`, `meta-last-modified-by`, `meta-company`, `meta-comment-author`, `meta-comment`, `meta-software`, `meta-serial`, `encrypted` |
 
